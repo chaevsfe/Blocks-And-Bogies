@@ -1,0 +1,70 @@
+NOTICE
+======
+
+Create: Blocks & Bogies, unofficial Fabric 1.20.1 port
+
+Based on Create: Blocks & Bogies by Weido's Oddities, teacup and Matt, version 1.0.8
+for Forge 1.20.1 (upstream branch 1.20.1, commit 066d097e64cd8a2045165e3c2a306df2f8563d6f).
+  Upstream source:  https://github.com/WeidosOddities/Blocks-And-Bogies
+  Upstream project: https://modrinth.com/mod/blocks-bogies
+  This port:        https://github.com/chaevsfe/Blocks-And-Bogies
+
+Modified by chaevsfe in 2026 to run on Minecraft 1.20.1 with the Fabric mod
+loader, built against Create Fabric 6.0.8.1 by the Fabricators of Create rather
+than the Forge build of Create.
+
+Nature of the modifications:
+  - ported from the Forge loader to Fabric (entry points, networking through
+    Create Fabric's Simple Networking channel, Fabric Loader mod checks)
+  - the bogey OBJ models load through Porting Lib's OBJ loader
+  - the Steam 'n' Rails menu mixins apply only when Steam 'n' Rails is loaded
+  - the bogey style packet checks that the player may edit the position, and
+    drops unknown styles and sizes a style does not have
+  - unreadable or ill-fitting bogey style ids reset to the block's default style
+  - bogeys keep their style through Create schematic prints (create:safe_nbt)
+  - texture coordinates outside the texture in three bogey models were brought
+    back inside it
+
+This is an UNOFFICIAL port. It is not endorsed by or affiliated with the
+original authors. Please report problems with the port to this repository,
+not to the upstream project.
+
+Licences
+--------
+The code is licensed under the GNU Lesser General Public License v3.0
+(LGPL-3.0-only); the full text accompanies this file as LICENSE. The LGPL
+incorporates the terms of the GNU General Public License v3.0, whose full text
+accompanies this file as COPYING.
+The assets (textures, models and other non-code content) are by teacup and
+GaXamillion, Copyright (c) 2026 t__cup, weido's oddities, and are licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the
+full text accompanies this file as ASSETS-LICENSE. The assets were modified for
+this port: the OBJ model files name Porting Lib's OBJ loader and its key names,
+and three OBJ models had texture coordinates brought back inside the texture.
+Sections of the code are from the Create mod
+(https://github.com/Creators-of-Create/Create), as upstream states; Create's
+code is used under the MIT License:
+
+  MIT License
+
+  Copyright (c) The Create Team / The Creators of Create
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+This modified version is distributed under the same licences.
