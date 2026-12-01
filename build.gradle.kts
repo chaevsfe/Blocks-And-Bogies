@@ -78,9 +78,9 @@ tasks.processResources {
     val props = mapOf(
         "mod_id" to modId,
         "version" to project.version,
-        "minecraft_version" to property("minecraft_version"),
-        "fabric_loader_version" to property("fabric_loader_version"),
-        "create_version_range" to property("create_version_range")
+        "minecraft_version" to project.property("minecraft_version"),
+        "fabric_loader_version" to project.property("fabric_loader_version"),
+        "create_version_range" to project.property("create_version_range")
     )
     inputs.properties(props)
     filesMatching(listOf("fabric.mod.json", "pack.mcmeta")) { expand(props) }
