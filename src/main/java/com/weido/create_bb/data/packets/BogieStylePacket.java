@@ -16,8 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.network.NetworkEvent;
+import net.fabricmc.loader.api.FabricLoader;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
@@ -65,7 +64,7 @@ public class BogieStylePacket extends SimplePacketBase {
     }
 
     @Override
-    public boolean handle(NetworkEvent.Context context) {
+    public boolean handle(Context context) {
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
             if (player == null) return;
@@ -81,7 +80,7 @@ public class BogieStylePacket extends SimplePacketBase {
                 }
             }
             if (size != null) {
-                if (ModList.get().isLoaded("railways")) {
+                if (FabricLoader.getInstance().isModLoaded("railways")) {
                     MixinOverlapFix.addStyle(player.getUUID(), Pair.of(style, size));
                 }
                 else {

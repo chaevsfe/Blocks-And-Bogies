@@ -1,4 +1,4 @@
-package com.weido.create_bb.mixin;
+package com.weido.create_bb.mixin.snr;
 
 import com.railwayteam.railways.content.bogey_menu.BogeyMenuScreen;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClient;
@@ -14,6 +14,7 @@ import com.weido.create_bb.registry.BogiePackets;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.minecraft.network.chat.Component;
+import com.weido.create_bb.mixin.AbstractSimiScreenAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

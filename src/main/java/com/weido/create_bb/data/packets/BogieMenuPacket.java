@@ -5,9 +5,8 @@ import com.weido.create_bb.data.menu.BogieStyleSelectionScreen;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkEvent;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 
 public class BogieMenuPacket extends SimplePacketBase {
     private final BlockPos pos;
@@ -26,16 +25,12 @@ public class BogieMenuPacket extends SimplePacketBase {
     }
 
     @Override
-    public boolean handle(NetworkEvent.Context context) {
-        context.enqueueWork(() -> {
-            if (context.getDirection().getReceptionSide().isClient()) {
-                handleClient(pos);
-            }
-        });
+    public boolean handle(Context context) {
+        context.enqueueWork(() -> handleClient(pos));
         return true;
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @Environment(EnvType.CLIENT)
     private static void handleClient(BlockPos pos) {
         ScreenOpener.open(new BogieStyleSelectionScreen(pos));
     }

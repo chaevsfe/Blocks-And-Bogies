@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CarriageContraptionVisual.class)
 public class CarriageContraptionVisualMixin {
-    @Inject(method = "<init>", at = @At("RETURN"))
+    @Inject(method = "<init>", at = @At("RETURN"), remap = false)
     private void onConstruct(VisualizationContext context, CarriageContraptionEntity entity, float partialTick, CallbackInfo ci) {
         ContraptionVisualAccessor accessor = (ContraptionVisualAccessor) this;
         int current = accessor.getLightPaddingBlocks();

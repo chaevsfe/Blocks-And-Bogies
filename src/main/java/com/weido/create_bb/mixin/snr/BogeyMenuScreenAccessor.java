@@ -1,4 +1,4 @@
-package com.weido.create_bb.mixin;
+package com.weido.create_bb.mixin.snr;
 
 
 import com.railwayteam.railways.content.bogey_menu.BogeyMenuScreen;

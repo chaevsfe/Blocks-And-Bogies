@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.weido.create_bb.mixin.snr",
+  "refmap": "create_bb.refmap.json",
+  "plugin": "com.weido.create_bb.mixin.snr.SNRMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BogeyMenuScreenAccessor",
+    "BogeyMenuScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
