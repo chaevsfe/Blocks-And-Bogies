@@ -11,8 +11,8 @@ import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -22,6 +22,9 @@ import org.jetbrains.annotations.Nullable;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
 
 public class BogieStylePacket extends SimplePacketBase {
+    private static final int MAX_DISTANCE = 20;
+
+    @Nullable
     private final BogeyStyle style;
     @Nullable
     private final BogeySize size;
@@ -36,7 +39,7 @@ public class BogieStylePacket extends SimplePacketBase {
 
     public BogieStylePacket(FriendlyByteBuf buf) {
         ResourceLocation styleLoc = buf.readResourceLocation();
-        this.style = AllBogeyStyles.BOGEY_STYLES.getOrDefault(styleLoc, AllBogeyStyles.STANDARD);
+        this.style = AllBogeyStyles.BOGEY_STYLES.get(styleLoc);
         if (buf.readBoolean()) {
             ResourceLocation sizeLoc = buf.readResourceLocation();
             this.size = BogeySizes.all().get(sizeLoc);
@@ -52,7 +55,7 @@ public class BogieStylePacket extends SimplePacketBase {
 
     @Override
     public void write(FriendlyByteBuf buf) {
-        buf.writeResourceLocation(style.id);
+        buf.writeResourceLocation((style == null ? AllBogeyStyles.STANDARD : style).id);
         buf.writeBoolean(size != null);
         if (size != null) {
             buf.writeResourceLocation(size.id());
@@ -67,9 +70,10 @@ public class BogieStylePacket extends SimplePacketBase {
     public boolean handle(Context context) {
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
-            if (player == null) return;
-            Level level = player.level();
-            if (pos != null && level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity) {
+            if (player == null || style == null) return;
+            ServerLevel level = player.serverLevel();
+            if (size != null && style.validSizes().contains(size) && mayEdit(player, level, pos)
+                    && level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity) {
                 Block newBlock = style.getBlockForSize(size);
                 BlockState newState = newBlock.defaultBlockState()
                         .setValue(BlockStateProperties.HORIZONTAL_AXIS,
@@ -89,5 +93,10 @@ public class BogieStylePacket extends SimplePacketBase {
             }
         });
         return true;
+    }
+
+    private static boolean mayEdit(ServerPlayer player, ServerLevel level, @Nullable BlockPos pos) {
+        return pos != null && !player.isSpectator() && player.mayBuild() && level.isLoaded(pos)
+                && pos.closerThan(player.blockPosition(), MAX_DISTANCE) && level.mayInteract(player, pos);
     }
 }
