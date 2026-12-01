@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "create_bb",
+  "version": "${version}",
+  "name": "Create: Blocks & Bogies",
+  "description": "Blocks & Bogies is a Create addon that adds an abundance of different bogie styles to choose from!",
+  "authors": [
+    "Weido's Oddities",
+    "teacup",
+    "Matt"
+  ],
+  "contributors": [
+    "GaXamillion",
+    "chaevsfe"
+  ],
+  "contact": {
+    "sources": "https://github.com/chaevsfe/Blocks-And-Bogies",
+    "issues": "https://github.com/chaevsfe/Blocks-And-Bogies/issues",
+    "upstream": "https://github.com/WeidosOddities/Blocks-And-Bogies"
+  },
+  "license": [
+    "LGPL-3.0-only",
+    "CC-BY-SA-4.0"
+  ],
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.weido.create_bb.BlocksBogies"
+    ],
+    "client": [
+      "com.weido.create_bb.BlocksBogiesClient"
+    ]
+  },
+  "mixins": [
+    "create_bb.mixins.json",
+    {
+      "config": "create_bb.snr.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=17",
+    "create": "${create_version_range}",
+    "flywheel": "*",
+    "ponder": "*",
+    "registrate-fabric": "*",
+    "porting_lib_networking": "*",
+    "porting_lib_obj_loader": "*"
+  },
+  "suggests": {
+    "railways": "*"
+  }
+}
