@@ -36,7 +36,8 @@ public class SizeScrollInput extends ScrollInput {
         }
         this.sizes = validSizes.toArray(new BogeySizes.BogeySize[0]);
         withRange(0, sizes.length);
-        this.state = Math.min(state, sizes.length);
+        if (state >= sizes.length)
+            setState(0);
         updateTooltip();
     }
 
