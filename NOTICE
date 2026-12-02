@@ -33,6 +33,9 @@ Nature of the modifications:
     back inside it
   - the belts of a reversed bogey turn with its frame and scroll with its
     wheels, with and without Flywheel
+  - under Flywheel, the large triple axle short bogey's frame turns when the
+    bogey is reversed, and the large extended Walschaerts short bogey draws its
+    own left radius rod
 
 This is an UNOFFICIAL port. It is not endorsed by or affiliated with the
 original authors. Please report problems with the port to this repository,
