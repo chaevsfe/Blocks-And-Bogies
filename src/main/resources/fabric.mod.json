@@ -42,15 +42,15 @@
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "fabric-api": "*",
+    "fabric-api": ">=0.92.6",
     "minecraft": "${minecraft_version}",
     "java": ">=17",
     "create": "${create_version_range}",
-    "flywheel": "*",
-    "ponder": "*",
-    "registrate-fabric": "*",
-    "porting_lib_networking": "*",
-    "porting_lib_obj_loader": "*"
+    "flywheel": ">=1.0.5",
+    "ponder": ">=1.0.91",
+    "registrate-fabric": ">=1.3.79-MC1.20.1",
+    "porting_lib_networking": ">=2.3.13",
+    "porting_lib_obj_loader": ">=2.3.13"
   },
   "suggests": {
     "railways": "*"
