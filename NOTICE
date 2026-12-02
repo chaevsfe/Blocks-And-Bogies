@@ -31,6 +31,8 @@ Nature of the modifications:
   - bogeys keep their style through Create schematic prints (create:safe_nbt)
   - texture coordinates outside the texture in three bogey models were brought
     back inside it
+  - the belts of a reversed bogey turn with its frame and scroll with its
+    wheels, with and without Flywheel
 
 This is an UNOFFICIAL port. It is not endorsed by or affiliated with the
 original authors. Please report problems with the port to this repository,
