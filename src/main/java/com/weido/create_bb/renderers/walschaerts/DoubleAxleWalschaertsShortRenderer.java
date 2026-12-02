@@ -43,7 +43,7 @@ public class DoubleAxleWalschaertsShortRenderer extends BlocksBogiesBogieRendere
                     - AllSpriteShifts.BOGEY_BELT.getTarget()
                     .getV0();
 
-            float scroll = BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD *  wheelAngle;
+            float scroll = BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * (forwards ? wheelAngle : -wheelAngle);
             scroll = scroll - Mth.floor(scroll);
             scroll = scroll * spriteSize * 0.5f;
 
@@ -158,7 +158,7 @@ public class DoubleAxleWalschaertsShortRenderer extends BlocksBogiesBogieRendere
                     - AllSpriteShifts.BOGEY_BELT.getTarget()
                     .getV0();
 
-            float scroll = BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * wheelAngle;
+            float scroll = BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * (forwards ? wheelAngle : -wheelAngle);
             scroll = scroll - Mth.floor(scroll);
             scroll = scroll * spriteSize * 0.5f;
 
