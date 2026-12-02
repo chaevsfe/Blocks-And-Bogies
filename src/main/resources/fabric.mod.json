@@ -7,16 +7,17 @@
   "authors": [
     "Weido's Oddities",
     "teacup",
-    "Matt"
-  ],
-  "contributors": [
-    "GaXamillion",
+    "Matt",
     "chaevsfe"
   ],
+  "contributors": [
+    "GaXamillion"
+  ],
   "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/create-fly-blocks-bogies",
     "sources": "https://github.com/chaevsfe/Blocks-And-Bogies",
     "issues": "https://github.com/chaevsfe/Blocks-And-Bogies/issues",
-    "upstream": "https://github.com/WeidosOddities/Blocks-And-Bogies"
+    "upstream": "https://modrinth.com/mod/blocks-bogies"
   },
   "license": [
     "LGPL-3.0-only",
