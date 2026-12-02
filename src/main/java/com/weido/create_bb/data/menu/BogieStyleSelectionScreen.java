@@ -1,6 +1,7 @@
 package com.weido.create_bb.data.menu;
 
 import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -247,9 +248,11 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (isDragging || isMoving) {
             if (minecraft != null) {
-                double scaleFactor = minecraft.getWindow().getGuiScale();
-                double centerX = (previewX + previewWidth / 2.0) * scaleFactor;
-                double centerY = (previewY + previewHeight / 2.0) * scaleFactor;
+                Window window = minecraft.getWindow();
+                double centerGuiX = previewX + previewWidth / 2.0;
+                double centerGuiY = previewY + previewHeight / 2.0;
+                double centerX = centerGuiX * window.getScreenWidth() / window.getGuiScaledWidth();
+                double centerY = centerGuiY * window.getScreenHeight() / window.getGuiScaledHeight();
 
                 if (isDragging) {
                     float deltaX = (float) ((mouseX - lastMouseX) * 0.5f);
@@ -269,9 +272,9 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
                     previewOffsetY += (float) (mouseY - lastMouseY);
                 }
 
-                GLFW.glfwSetCursorPos(minecraft.getWindow().getWindow(), centerX, centerY);
-                lastMouseX = centerX / scaleFactor;
-                lastMouseY = centerY / scaleFactor;
+                GLFW.glfwSetCursorPos(window.getWindow(), centerX, centerY);
+                lastMouseX = centerGuiX;
+                lastMouseY = centerGuiY;
             }
             return true;
         }
