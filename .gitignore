@@ -19,10 +19,17 @@ build
 
 # other
 eclipse
-run
-runs
-run-data
+.cache
 
-repo
-
+# Files from Forge MDK
 forge*changelog.txt
+
+secrets.properties
+
+libs
+/runs
+/run
+/run-*
+.classpath.txt
+
+logs
