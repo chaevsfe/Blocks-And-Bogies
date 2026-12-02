@@ -105,7 +105,7 @@ public class TripleAxleExtendedWalschaertsShortVisual extends BlocksBogiesBogieV
                     .instancer(InstanceTypes.TRANSFORMED, SpecialModels.smoothLit(BogiePartials.LARGE_6SW_R_R_ROD))
                     .createInstance();
             l_r_rod = ctx.instancerProvider()
-                    .instancer(InstanceTypes.TRANSFORMED, SpecialModels.smoothLit(BogiePartials.LARGE_6LW_L_R_ROD))
+                    .instancer(InstanceTypes.TRANSFORMED, SpecialModels.smoothLit(BogiePartials.LARGE_6SW_L_R_ROD))
                     .createInstance();
 
             r_e_link = ctx.instancerProvider()
