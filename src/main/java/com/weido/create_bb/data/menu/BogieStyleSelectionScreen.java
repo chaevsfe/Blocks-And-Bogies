@@ -192,6 +192,16 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
         targetPos = null;
     }
 
+    @Override
+    public void removed() {
+        if ((isDragging || isMoving) && minecraft != null) {
+            GLFW.glfwSetInputMode(minecraft.getWindow().getWindow(), GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
+        }
+        isDragging = false;
+        isMoving = false;
+        super.removed();
+    }
+
     public void onMenuClose() {
         firstTime = false;
         saveMenuState();
