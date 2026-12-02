@@ -1,5 +1,6 @@
 package com.weido.create_bb.mixin.snr;
 
+import com.railwayteam.railways.api.bogeymenu.v0.entry.BogeyEntry;
 import com.railwayteam.railways.content.bogey_menu.BogeyMenuScreen;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClient;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
@@ -13,15 +14,20 @@ import com.weido.create_bb.data.packets.BogieStylePacket;
 import com.weido.create_bb.registry.BogiePackets;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import com.weido.create_bb.mixin.AbstractSimiScreenAccessor;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BogeyMenuScreen.class)
 public abstract class BogeyMenuScreenMixin {
+    @Unique
+    private BlockPos create_bb$targetPos;
+
     @Inject(method = "init", at = @At("TAIL"))
     private void create_bb$injectSwitchButton(CallbackInfo ci) {
         BogeyMenuScreen self = (BogeyMenuScreen) (Object) this;
@@ -29,10 +35,15 @@ public abstract class BogeyMenuScreenMixin {
 
         int x = abstractSimiScreenAccessor.getGuiLeft();
         int y = abstractSimiScreenAccessor.getGuiTop();
-        var background = ((BogeyMenuScreenAccessor) this).getBackground();
-        var targetPos = MenuSwitchButton.getTargetPos();
+        BlockPos handoff = MenuSwitchButton.getTargetPos();
+        if (handoff != null) {
+            create_bb$targetPos = handoff;
+            MenuSwitchButton.clearTargetPos();
+        }
 
+        var background = ((BogeyMenuScreenAccessor) this).getBackground();
         if (background != null) {
+            BlockPos targetPos = create_bb$targetPos;
             IconButton switchButton = new IconButton(
                     x + background.width - 62,
                     y + background.height - 24,
@@ -47,21 +58,17 @@ public abstract class BogeyMenuScreenMixin {
 
     @Inject(method = "onMenuClose", at = @At("TAIL"), remap = false)
     private void create_bb$onMenuClose(CallbackInfo ci) {
-        BogeyMenuScreen self = (BogeyMenuScreen)(Object) this;
-        try {
-            var selectedBogeyField = BogeyMenuScreen.class.getDeclaredField("selectedBogey");
-            selectedBogeyField.setAccessible(true);
-            var selectedBogey = selectedBogeyField.get(self);
+        BlockPos targetPos = create_bb$targetPos;
+        create_bb$targetPos = null;
+        if (targetPos == null)
+            return;
 
-            var style = selectedBogey.getClass().getMethod("bogeyStyle").invoke(selectedBogey);
-            BogeySizes.BogeySize size = BogeyMenuHandlerClient.getSize((BogeyStyle) style);
-            var targetPos = MenuSwitchButton.getTargetPos();
+        BogeyEntry selectedBogey = ((BogeyMenuScreenAccessor) this).getSelectedBogey();
+        if (selectedBogey == null)
+            return;
 
-            BogieStylePacket packet = new BogieStylePacket((BogeyStyle) style, size, targetPos);
-            BogiePackets.getChannel().sendToServer(packet);
-
-            MenuSwitchButton.setTargetPos(null);
-
-        } catch (Exception ignored) { }
+        BogeyStyle style = selectedBogey.bogeyStyle();
+        BogeySizes.BogeySize size = BogeyMenuHandlerClient.getSize(style);
+        BogiePackets.getChannel().sendToServer(new BogieStylePacket(style, size, targetPos));
     }
 }

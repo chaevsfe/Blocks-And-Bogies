@@ -5,18 +5,42 @@ import com.simibubi.create.foundation.gui.AllIcons;
 import com.simibubi.create.foundation.gui.widget.IconButton;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
 
 public class MenuSwitchButton {
     private static BlockPos targetPos;
+    private static ResourceKey<Level> targetLevel;
 
-    public static BlockPos getTargetPos() {
+    public static @Nullable BlockPos getTargetPos() {
+        if (targetPos != null && !Objects.equals(currentLevel(), targetLevel))
+            clearTargetPos();
         return targetPos;
     }
 
-    public static void setTargetPos(BlockPos pos) {
+    public static void setTargetPos(@Nullable BlockPos pos) {
+        if (pos == null) {
+            clearTargetPos();
+            return;
+        }
         targetPos = pos;
+        targetLevel = currentLevel();
+    }
+
+    public static void clearTargetPos() {
+        targetPos = null;
+        targetLevel = null;
+    }
+
+    private static @Nullable ResourceKey<Level> currentLevel() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft.level == null ? null : minecraft.level.dimension();
     }
 
     public static IconButton create(int x, int y, BlockPos targetPos, Runnable onMenuSwitch) {
