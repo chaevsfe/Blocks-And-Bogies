@@ -20,6 +20,13 @@ Nature of the modifications:
   - the Steam 'n' Rails menu mixins apply only when Steam 'n' Rails is loaded
   - the bogey style packet checks that the player may edit the position, and
     drops unknown styles and sizes a style does not have
+  - a style change keeps the bogey's waterlogging, axis, bogey data and
+    upside-down state, and is refused where the new style cannot be upside down
+  - the Steam 'n' Rails menu takes the target bogey once when it opens instead
+    of keeping it in a static field that could outlive the menu
+  - the bogey menu keeps the cursor visible after a middle click, releases it
+    when the menu closes mid drag, warps it in window coordinates, and clamps
+    its size selector through setState
   - unreadable or ill-fitting bogey style ids reset to the block's default style
   - bogeys keep their style through Create schematic prints (create:safe_nbt)
   - texture coordinates outside the texture in three bogey models were brought
@@ -40,7 +47,8 @@ GaXamillion, Copyright (c) 2026 t__cup, weido's oddities, and are licensed under
 Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the
 full text accompanies this file as ASSETS-LICENSE. The assets were modified for
 this port: the OBJ model files name Porting Lib's OBJ loader and its key names,
-and three OBJ models had texture coordinates brought back inside the texture.
+three OBJ models had texture coordinates brought back inside the texture, and
+the English language file names the 31 bogey blocks.
 Sections of the code are from the Create mod
 (https://github.com/Creators-of-Create/Create), as upstream states; Create's
 code is used under the MIT License:
