@@ -226,9 +226,10 @@ public class SextupleAxleWalschaertsShortVisual extends BlocksBogiesBogieVisual 
                 RodRenderer.visualizeValveStem(i == 0 ?  r_v_stem : l_v_stem, visualResults);
             }
 
-            belt.offset(0, BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * wheelAngle)
+            belt.offset(0, BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * (forwards ? wheelAngle : -wheelAngle))
                     .setTransform(poseStack)
                     .scale(1 - 1 / 512f)
+                    .rotateYDegrees(forwards ? 0 : 180)
                     .setChanged();
 
             wheel1.setTransform(poseStack)
