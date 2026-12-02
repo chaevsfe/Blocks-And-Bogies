@@ -1,6 +1,11 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [fabric-1.20.1]
+  pull_request:
+    branches: [fabric-1.20.1]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -24,11 +29,12 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew build
+      - name: Build from scratch
+        run: ./gradlew clean build --no-build-cache --no-daemon
 
-      - name: Upload Mod Artifact
+      - name: Upload jars
         uses: actions/upload-artifact@v4
         with:
-         name: create_bb
-         path: build/libs/*.jar
+          name: create_bb-fabric-1.20.1
+          path: build/libs/*.jar
+          if-no-files-found: error
