@@ -1,6 +1,7 @@
 package com.weido.create_bb.data.packets;
 
 import com.simibubi.create.AllBogeyStyles;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
@@ -9,17 +10,20 @@ import com.simibubi.create.foundation.networking.SimplePacketBase;
 import com.weido.create_bb.data.compat.steamnrails.MixinOverlapFix;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.fabricmc.loader.api.FabricLoader;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
+
+import java.util.List;
 
 public class BogieStylePacket extends SimplePacketBase {
     private static final int MAX_DISTANCE = 20;
@@ -73,14 +77,21 @@ public class BogieStylePacket extends SimplePacketBase {
             if (player == null || style == null) return;
             ServerLevel level = player.serverLevel();
             if (size != null && style.validSizes().contains(size) && mayEdit(player, level, pos)
-                    && level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity) {
-                Block newBlock = style.getBlockForSize(size);
-                BlockState newState = newBlock.defaultBlockState()
-                        .setValue(BlockStateProperties.HORIZONTAL_AXIS,
-                                level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_AXIS));
-                level.setBlock(pos, newState, 3);
-                if (level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity newBe) {
-                    newBe.setBogeyStyle(style);
+                    && level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity oldBe) {
+                AbstractBogeyBlock<?> newBlock = style.getBlockForSize(size);
+                BlockState oldState = level.getBlockState(pos);
+                if (newBlock != null && (!isUpsideDown(oldState) || newBlock.canBeUpsideDown())) {
+                    CompoundTag oldData = oldBe.getBogeyData().copy();
+                    BlockState newState = newBlock.defaultBlockState();
+                    for (Property<?> property : propertiesToCopy(oldState))
+                        newState = copyProperty(oldState, newState, property);
+                    newState = newBlock.getVersion(newState, isUpsideDown(oldState));
+                    level.setBlock(pos, newState, 3);
+                    if (level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity newBe) {
+                        if (!oldData.isEmpty())
+                            newBe.setBogeyData(oldData);
+                        newBe.setBogeyStyle(style);
+                    }
                 }
             }
             if (size != null) {
@@ -93,6 +104,22 @@ public class BogieStylePacket extends SimplePacketBase {
             }
         });
         return true;
+    }
+
+    private static boolean isUpsideDown(BlockState state) {
+        return state.getBlock() instanceof AbstractBogeyBlock<?> bogey && bogey.isUpsideDown(state);
+    }
+
+    private static List<Property<?>> propertiesToCopy(BlockState state) {
+        if (state.getBlock() instanceof AbstractBogeyBlock<?> bogey)
+            return bogey.propertiesToCopy();
+        return List.of(BlockStateProperties.HORIZONTAL_AXIS, BlockStateProperties.WATERLOGGED);
+    }
+
+    private static <T extends Comparable<T>> BlockState copyProperty(BlockState from, BlockState to, Property<T> property) {
+        if (!from.hasProperty(property) || !to.hasProperty(property))
+            return to;
+        return to.setValue(property, from.getValue(property));
     }
 
     private static boolean mayEdit(ServerPlayer player, ServerLevel level, @Nullable BlockPos pos) {
