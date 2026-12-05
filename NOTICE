@@ -59,7 +59,9 @@ exists was dropped, the bogey wheel textures were thresholded to full alpha, and
 a particle texture entry was added to the shared bogey part model.
 Some assets are the same images or models as assets of other mods and stay
 under those mods' licences. From Create
-(https://github.com/Creators-of-Create/Create), under the MIT License below:
+(https://github.com/Creators-of-Create/Create), whose assets are All Rights
+Reserved by The Create Team / The Creators of Create (Create's licence, shipped
+in Create Fly as licenses/Create-LICENSE), not under the MIT License below:
 the model assets/create_bb/models/block/bogie/top.json; the textures
 assets/create_bb/textures/block/bogie/frame.png and piston.png; and, in the
 built-in Brassless Bogies resource pack (resourcepacks/brassless_bogies), the
