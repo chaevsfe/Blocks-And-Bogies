@@ -63,7 +63,16 @@ assets/create_bb/models/block/bogie/top.json; the textures
 assets/create_bb/textures/block/bogie/frame.png and piston.png; and, in the
 built-in Brassless Bogies resource pack (resourcepacks/brassless_bogies), the
 texture
-assets/railways/textures/block/bogeys/standard/medium/shared/axis_top.png. From
+assets/railways/textures/block/bogeys/standard/medium/shared/axis_top.png. The
+Brassless Bogies resource pack also replaces textures of Create with versions
+edited from Create's textures, and the parts that come from Create stay under
+Create's terms (All Rights Reserved): under assets/create/textures/,
+block/bogey/frame.png, frame2.png, particle.png, piston.png, top.png and
+wheel.png; block/controls.png, controls_frame.png, railway_casing.png,
+railway_casing_connected.png, railway_casing_side.png,
+railway_casing_side_connected.png, train_controller_base.png,
+train_door_bottom.png, train_door_side.png, train_door_top.png and
+train_trapdoor.png; and item/train_door.png. From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
