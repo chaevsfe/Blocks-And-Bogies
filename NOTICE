@@ -57,6 +57,23 @@ this port: the built-in Brassless Bogies resource pack was retargeted at Create
 Fly's 46-tile railway casing textures, one override for a texture that no longer
 exists was dropped, the bogey wheel textures were thresholded to full alpha, and
 a particle texture entry was added to the shared bogey part model.
+Some assets are the same images or models as assets of other mods and stay
+under those mods' licences. From Create
+(https://github.com/Creators-of-Create/Create), under the MIT License below:
+the model assets/create_bb/models/block/bogie/top.json; the textures
+assets/create_bb/textures/block/bogie/frame.png and piston.png; and, in the
+built-in Brassless Bogies resource pack (resourcepacks/brassless_bogies), the
+textures assets/create/textures/block/railway_casing_connected/43.png and
+assets/create/textures/block/railway_casing_side_connected/43.png. From
+Create: Steam 'n' Rails by The Railways Team
+(https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
+Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
+the textures assets/create_bb/textures/block/bogie/create_rods.png, frame4.png
+and support.png; and, in the Brassless Bogies resource pack, the textures
+under assets/railways/textures/block/bogeys/: narrow/axle.png,
+standard/large/shared/piston_rods.png, standard/large/shared/support.png,
+standard/large/shared/xl_belts.png, standard/medium/shared/axis.png and
+standard/medium/shared/axis_top.png.
 Sections of the code are from the Create mod
 (https://github.com/Creators-of-Create/Create), as upstream states; Create's
 code is used under the MIT License:
