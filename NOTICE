@@ -93,7 +93,15 @@ and support.png; and, in the Brassless Bogies resource pack, the textures
 under assets/railways/textures/block/bogeys/: narrow/axle.png,
 standard/large/shared/piston_rods.png, standard/large/shared/support.png,
 standard/large/shared/xl_belts.png, standard/medium/shared/axis.png and
-standard/medium/shared/axis_top.png.
+standard/medium/shared/axis_top.png. The Brassless Bogies resource pack also
+replaces textures of Steam 'n' Rails with versions edited from Steam 'n' Rails'
+textures, and the parts that come from Steam 'n' Rails stay under the LGPL-3.0:
+the other textures under assets/railways/textures/block/bogeys/ except
+standard/cr_bogey_wheels.png and standard/radial_frame.png. The textures
+assets/create_bb/textures/block/bogie/broad_piston.png, single_axle_body.png,
+trailing_bogey_base.png and xl_textures.png and
+assets/create_bb/textures/gui/bogiemenu.png also hold parts of Steam 'n' Rails'
+textures, under the same terms.
 Sections of the code are from the Create mod
 (https://github.com/Creators-of-Create/Create), as upstream states; Create's
 code is used under the MIT License:
