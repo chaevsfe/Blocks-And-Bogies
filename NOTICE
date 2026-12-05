@@ -72,7 +72,19 @@ wheel.png; block/controls.png, controls_frame.png, railway_casing.png,
 railway_casing_connected.png, railway_casing_side.png,
 railway_casing_side_connected.png, train_controller_base.png,
 train_door_bottom.png, train_door_side.png, train_door_top.png and
-train_trapdoor.png; and item/train_door.png. From
+train_trapdoor.png; and item/train_door.png. Other textures also hold parts of
+Create's textures, and those parts stay under Create's terms (All Rights
+Reserved): assets/create_bb/textures/block/bogie/frame2.png, single.png,
+small_frame.png, trailing_bogey_base.png, wheel.png and xl_textures.png, and
+assets/create_bb/textures/gui/bogiemenu.png; and, in the Brassless Bogies
+resource pack, assets/create_bb/textures/block/bogie/frame.png, frame2.png,
+piston.png, single.png, trailing_bogey_base.png and wheel.png, and, under
+assets/railways/textures/block/bogeys/, standard/bogey_top.png,
+standard/freight_body.png, standard/heavyweight_body_extras.png,
+standard/medium/shared/frame2.png, standard/modern_body.png,
+standard/shared/frame.png, standard/shared/trailing_bogey_base.png,
+standard/singleaxle_body.png, standard/y25_extras.png and
+wide/scotch_yoke/trailing_bogey_base.png. From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
