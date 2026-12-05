@@ -63,8 +63,9 @@ under those mods' licences. From Create
 the model assets/create_bb/models/block/bogie/top.json; the textures
 assets/create_bb/textures/block/bogie/frame.png and piston.png; and, in the
 built-in Brassless Bogies resource pack (resourcepacks/brassless_bogies), the
-textures assets/create/textures/block/railway_casing_connected/43.png and
-assets/create/textures/block/railway_casing_side_connected/43.png. From
+textures assets/create/textures/block/railway_casing_connected/43.png,
+assets/create/textures/block/railway_casing_side_connected/43.png and
+assets/railways/textures/block/bogeys/standard/medium/shared/axis_top.png. From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
