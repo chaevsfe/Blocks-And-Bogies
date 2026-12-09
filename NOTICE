@@ -55,8 +55,10 @@ Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the
 full text accompanies this file as ASSETS-LICENSE. The assets were modified for
 this port: the built-in Brassless Bogies resource pack was retargeted at Create
 Fly's 46-tile railway casing textures, one override for a texture that no longer
-exists was dropped, the bogey wheel textures were thresholded to full alpha, and
-a particle texture entry was added to the shared bogey part model.
+exists was dropped, the bogey wheel textures were thresholded to full alpha, a
+particle texture entry was added to the shared bogey part model, three OBJ
+models had texture coordinates brought back inside the texture, and the English
+language files name the 31 bogey blocks.
 Some assets are the same images or models as assets of other mods and stay
 under those mods' licences. From Create
 (https://github.com/Creators-of-Create/Create), whose assets are All Rights
@@ -78,17 +80,29 @@ train_door_side.png, train_door_top.png and train_trapdoor.png; the other tiles
 of block/railway_casing_connected/ and block/railway_casing_side_connected/;
 and item/train_door.png. Other textures also hold parts of Create's textures,
 and those parts stay under Create's terms (All Rights Reserved):
-assets/create_bb/textures/block/bogie/frame2.png, single.png, small_frame.png,
-trailing_bogey_base.png, wheel.png and xl_textures.png, and
-assets/create_bb/textures/gui/bogiemenu.png; and, in the Brassless Bogies
-resource pack, assets/create_bb/textures/block/bogie/frame.png, frame2.png,
-piston.png, single.png, trailing_bogey_base.png and wheel.png, and, under
-assets/railways/textures/block/bogeys/, standard/bogey_top.png,
-standard/freight_body.png, standard/heavyweight_body_extras.png,
-standard/medium/shared/frame2.png, standard/modern_body.png,
-standard/shared/frame.png, standard/shared/trailing_bogey_base.png,
-standard/singleaxle_body.png, standard/y25_extras.png and
-wide/scotch_yoke/trailing_bogey_base.png. From
+assets/create_bb/textures/block/bogie/frame2.png, frame4.png, single.png,
+single_axle_body.png, small_frame.png, trailing_bogey_base.png, wheel.png and
+xl_textures.png, and assets/create_bb/textures/gui/bogiemenu.png; and, in the
+Brassless Bogies resource pack,
+assets/create_bb/textures/block/bogie/frame.png, frame2.png, frame4.png,
+piston.png, single.png, single_axle_body.png, small_frame.png,
+trailing_bogey_base.png, wheel.png and xl_textures.png, and, under
+assets/railways/textures/block/bogeys/, standard/archbar_body.png,
+standard/blomberg_body.png, standard/bogey_top.png, standard/freight_body.png,
+standard/heavyweight_body.png, standard/heavyweight_body_extras.png,
+standard/medium/shared/frame2.png, standard/medium/shared/frame4.png,
+standard/modern_body.png, standard/shared/frame.png,
+standard/shared/trailing_bogey_base.png, standard/singleaxle_body.png,
+standard/top_invisible.png, standard/y25_body.png, standard/y25_extras.png and
+wide/scotch_yoke/trailing_bogey_base.png. The bogey frame models (frame.obj)
+under assets/create_bb/models/block/bogie/ also hold parts of Create's bogey
+models, and those parts stay under Create's terms (All Rights Reserved): in
+every folder of large/, in the folders of extra_large/ whose names start with
+xl2, xl6 or xl10, and in every folder of small/ except s2 and t2. The mod icon
+(icon.png) is rendered from the bogey frame model
+assets/create_bb/models/block/bogie/small/s6/frame.obj with its textures and
+from Create Fly's own bogey wheel and shaft models and textures, which stay
+under Create's terms (All Rights Reserved). From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
@@ -102,10 +116,16 @@ replaces textures of Steam 'n' Rails with versions edited from Steam 'n' Rails'
 textures, and the parts that come from Steam 'n' Rails stay under the LGPL-3.0:
 the other textures under assets/railways/textures/block/bogeys/ except
 standard/radial_frame.png. The textures
-assets/create_bb/textures/block/bogie/broad_piston.png, single_axle_body.png,
-trailing_bogey_base.png and xl_textures.png and
-assets/create_bb/textures/gui/bogiemenu.png also hold parts of Steam 'n' Rails'
-textures, under the same terms.
+assets/create_bb/textures/block/bogie/broad_piston.png, frame2.png,
+single_axle_body.png, small_frame.png, trailing_bogey_base.png and
+xl_textures.png and assets/create_bb/textures/gui/bogiemenu.png, and, in the
+Brassless Bogies resource pack, assets/create/textures/block/bogey/frame2.png
+and assets/create_bb/textures/block/bogie/broad_piston.png, frame2.png,
+frame4.png, small_frame.png, trailing_bogey_base.png and xl_textures.png, also
+hold parts of Steam 'n' Rails' textures, under the same terms. The bogey models
+also hold parts of Steam 'n' Rails' bogey models, under the same terms: every
+frame.obj under assets/create_bb/models/block/bogie/, and l_slider.obj and
+r_slider.obj in large/l4c, l6c, l8c, l10c and l12c.
 Sections of the code are from the Create mod
 (https://github.com/Creators-of-Create/Create), as upstream states; Create's
 code is used under the MIT License:
