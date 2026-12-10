@@ -116,7 +116,10 @@ wheels_s_b.obj and wheels_s_b_single.obj in large/shared/ also hold parts of
 Create's large bogey wheel model, and the slider models l_slider.obj and
 r_slider.obj in large/l4c, l6c, l8c, l10c and l12c hold parts of Create's
 bogey piston model, moved; the parts that come from Create stay under Create's
-terms (All Rights Reserved). The mod icon
+terms (All Rights Reserved). The pin models l_pin.obj and r_pin.obj in
+large/l4c, l6c, l8c, l10c and l12c also hold parts of Create's bogey wheel pin
+model, moved; the parts that come from Create stay under Create's terms (All
+Rights Reserved). The mod icon
 (icon.png) is rendered from the bogey frame model
 assets/create_bb/models/block/bogie/small/s6/frame.obj with its textures and
 from Create Fly's own bogey wheel and shaft models and textures, which stay
