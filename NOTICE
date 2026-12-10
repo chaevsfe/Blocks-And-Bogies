@@ -104,7 +104,13 @@ Create's bogey wheel model without its shaft and with a slightly smaller
 radius, and the belt models belts.obj in large/l2p, l4p, l6lew, l6p, l8p, l10p
 and l12lw and in extra_large/xl2p, xl4p, xl6lew, xl6p, xl8p and xl10p hold
 parts of Create's bogey belt model; the parts that come from Create stay
-under Create's terms (All Rights Reserved). From
+under Create's terms (All Rights Reserved). Through Steam 'n' Rails' bogey
+models, the blind wheel models wheels_b.obj, wheels_b_single.obj,
+wheels_s_b.obj and wheels_s_b_single.obj in large/shared/ also hold parts of
+Create's large bogey wheel model, and the slider models l_slider.obj and
+r_slider.obj in large/l4c, l6c, l8c, l10c and l12c hold parts of Create's
+bogey piston model, moved; the parts that come from Create stay under Create's
+terms (All Rights Reserved). From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
