@@ -110,7 +110,10 @@ wheels_s_b.obj and wheels_s_b_single.obj in large/shared/ also hold parts of
 Create's large bogey wheel model, and the slider models l_slider.obj and
 r_slider.obj in large/l4c, l6c, l8c, l10c and l12c hold parts of Create's
 bogey piston model, moved; the parts that come from Create stay under Create's
-terms (All Rights Reserved). From
+terms (All Rights Reserved). The pin models l_pin.obj and r_pin.obj in
+large/l4c, l6c, l8c, l10c and l12c also hold parts of Create's bogey wheel pin
+model, moved; the parts that come from Create stay under Create's terms (All
+Rights Reserved). From
 Create: Steam 'n' Rails by The Railways Team
 (https://github.com/Layers-of-Railways/Railway), under the GNU Lesser General
 Public License v3.0 (LGPL-3.0), whose text accompanies this file as LICENSE:
