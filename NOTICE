@@ -105,9 +105,11 @@ under assets/create_bb/models/block/bogie/ also hold parts of Create's bogey
 models, and those parts stay under Create's terms (All Rights Reserved): in
 every folder of large/, extra_large/ and small/. The large bogey wheel models
 large/shared/wheels.obj and wheels_single.obj there are edited from Create's
-large bogey wheel model, and the belt models belts.obj in large/l4p, l6lew,
-l6p, l8p, l10p and l12lw and in extra_large/xl4p, xl6lew, xl6p, xl8p and xl10p
-hold parts of Create's bogey belt model; the parts that come from Create stay
+large bogey wheel model, the small bogey wheel model small/shared/wheels.obj is
+Create's bogey wheel model without its shaft and with a slightly smaller
+radius, and the belt models belts.obj in large/l2p, l4p, l6lew, l6p, l8p, l10p
+and l12lw and in extra_large/xl2p, xl4p, xl6lew, xl6p, xl8p and xl10p hold
+parts of Create's bogey belt model; the parts that come from Create stay
 under Create's terms (All Rights Reserved). The mod icon
 (icon.png) is rendered from the bogey frame model
 assets/create_bb/models/block/bogie/small/s6/frame.obj with its textures and
@@ -139,8 +141,8 @@ Steam 'n' Rails' bogey models, under the same terms: every frame.obj under
 assets/create_bb/models/block/bogie/; l_slider.obj and r_slider.obj in
 large/l4c, l6c, l8c, l10c and l12c and in extra_large/xl2c, xl8c and xl10c;
 l_pin.obj in large/l4c, l6c, l8c, l10c and l12c, and r_pin.obj in large/l6c,
-l8c, l10c and l12c; wheels_b.obj, wheels_b_single.obj, wheels_s_b.obj and
-wheels_s_b_single.obj in large/shared/; and small/shared/wheels.obj. The mod
+l8c, l10c and l12c; and wheels_b.obj, wheels_b_single.obj, wheels_s_b.obj and
+wheels_s_b_single.obj in large/shared/. The mod
 icon (icon.png) also shows parts of Steam 'n' Rails' bogey models and textures,
 through the frame model small/s6/frame.obj and its textures, under the same
 terms.
