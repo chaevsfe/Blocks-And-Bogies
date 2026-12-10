@@ -149,7 +149,8 @@ Rails' textures, under the same terms. The bogey models also hold parts of
 Steam 'n' Rails' bogey models, under the same terms: every frame.obj under
 assets/create_bb/models/block/bogie/; l_slider.obj and r_slider.obj in
 large/l4c, l6c, l8c, l10c and l12c and in extra_large/xl2c, xl8c and xl10c;
-l_pin.obj in large/l4c, l6c, l8c, l10c and l12c, and r_pin.obj in large/l6c,
+l_pin.obj in large/l4c, l6c, l8c, l10c and l12c, and r_pin.obj in large/l4c
+and large/l6c,
 l8c, l10c and l12c; and wheels_b.obj, wheels_b_single.obj, wheels_s_b.obj and
 wheels_s_b_single.obj in large/shared/. The mod
 icon (icon.png) also shows parts of Steam 'n' Rails' bogey models and textures,
