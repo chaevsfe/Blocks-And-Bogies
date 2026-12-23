@@ -47,19 +47,25 @@ public abstract class SextupleAxleScotchYokeDisplay extends BlocksBogiesBogieDis
             frame.scale(1 - 1 / 512f)
                     .rotateYDegrees(forwards ? 0 : 180);
 
-            r_pin.translate(0, 1, 0)
-                    .rotateXDegrees(wheelAngle)
+            float pinAngle = forwards ? wheelAngle : -wheelAngle;
+
+            r_pin.rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 1, 0)
+                    .rotateXDegrees(pinAngle)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-wheelAngle);
+                    .rotateXDegrees(-pinAngle);
 
-            l_pin.translate(0, 1, 0)
-                    .rotateXDegrees(wheelAngle + 90)
+            l_pin.rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 1, 0)
+                    .rotateXDegrees(pinAngle + 90)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-(wheelAngle + 90));
+                    .rotateXDegrees(-(pinAngle + 90));
 
-            r_slider.translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle)));
+            r_slider.rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle)));
 
-            l_slider.translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle + 90)));
+            l_slider.rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle + 90)));
 
             beltScroll.scroll(BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * (forwards ? wheelAngle : -wheelAngle));
             belt.scale(1 - 1 / 512f)
