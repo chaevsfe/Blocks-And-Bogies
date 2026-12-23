@@ -5,6 +5,7 @@
   "mixins": [
     "StationBlockEntityMixin",
     "TrackBlockMixin",
+    "TrainMixin",
     "AbstractBogeyBlockMixin"
   ],
   "client": [
