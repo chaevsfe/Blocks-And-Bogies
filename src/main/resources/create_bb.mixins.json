@@ -6,8 +6,10 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "AbstractBogeyBlockMixin",
+    "CarriageBogeyAccessor",
     "StationBlockEntityMixin",
-    "TrackBlockMixin"
+    "TrackBlockMixin",
+    "TrainMixin"
   ],
   "client": [
     "AbstractSimiScreenAccessor",

@@ -3,9 +3,13 @@ package com.weido.create_bb.mixin;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.station.StationBlockEntity;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -18,9 +22,13 @@ import net.fabricmc.loader.api.FabricLoader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
+import com.weido.create_bb.data.rotation.BogieDirection;
+
+import java.util.UUID;
 
 @Mixin(value = StationBlockEntity.class, remap = false)
 public abstract class StationBlockEntityMixin extends SmartBlockEntity {
@@ -59,6 +67,21 @@ public abstract class StationBlockEntityMixin extends SmartBlockEntity {
 
             if (level != null && level.getBlockEntity(targetPos) instanceof AbstractBogeyBlockEntity bogeyBE) {
                 bogeyBE.setBogeyStyle(style);
+            }
+        }
+    }
+
+    @Inject(
+            method = "assemble",
+            at = @At(value = "INVOKE",
+                    target = "Lcom/simibubi/create/content/trains/GlobalRailwayManager;addTrain(Lcom/simibubi/create/content/trains/entity/Train;)V"
+            ))
+    private void create_bb$keepBogieDirection(UUID playerUUID, CallbackInfo ci, @Local Train train) {
+        for (Carriage carriage : train.carriages) {
+            for (CarriageBogey bogey : carriage.bogeys) {
+                if (bogey != null) {
+                    bogey.bogeyData = BogieDirection.convertBetweenBlockAndTrain(bogey, bogey.bogeyData);
+                }
             }
         }
     }
