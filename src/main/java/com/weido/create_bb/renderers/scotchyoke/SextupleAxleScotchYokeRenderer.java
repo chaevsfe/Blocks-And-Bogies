@@ -63,32 +63,38 @@ public class SextupleAxleScotchYokeRenderer extends BlocksBogiesBogieRenderer {
                     .overlay(overlay)
                     .renderInto(poseStack, buffer);
 
+            float pinAngle = forwards ? wheelAngle : -wheelAngle;
+
             CachedBuffers.partial(BogiePartials.LARGE_12C_R_PIN, Blocks.AIR.defaultBlockState())
+                    .rotateYDegrees(forwards ? 0 : 180)
                     .translate(0, 1, 0)
-                    .rotateXDegrees((wheelAngle))
+                    .rotateXDegrees(pinAngle)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-(wheelAngle))
+                    .rotateXDegrees(-pinAngle)
                     .light(light)
                     .overlay(overlay)
                     .renderInto(poseStack, buffer);
 
             CachedBuffers.partial(BogiePartials.LARGE_12C_L_PIN, Blocks.AIR.defaultBlockState())
+                    .rotateYDegrees(forwards ? 0 : 180)
                     .translate(0, 1, 0)
-                    .rotateXDegrees((wheelAngle+90))
+                    .rotateXDegrees(pinAngle + 90)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-(wheelAngle+90))
+                    .rotateXDegrees(-(pinAngle + 90))
                     .light(light)
                     .overlay(overlay)
                     .renderInto(poseStack, buffer);
 
             CachedBuffers.partial(BogiePartials.LARGE_12C_R_SLIDER, Blocks.AIR.defaultBlockState())
-                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle)))
+                    .rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle)))
                     .light(light)
                     .overlay(overlay)
                     .renderInto(poseStack, buffer);
 
             CachedBuffers.partial(BogiePartials.LARGE_12C_L_SLIDER, Blocks.AIR.defaultBlockState())
-                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle+90)))
+                    .rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle + 90)))
                     .light(light)
                     .overlay(overlay)
                     .renderInto(poseStack, buffer);

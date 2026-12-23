@@ -121,26 +121,32 @@ public class SextupleAxleScotchYokeVisual extends BlocksBogiesBogieVisual {
                     .rotateYDegrees(forwards ? 0 : 180)
                     .setChanged();
 
+            float pinAngle = forwards ? wheelAngle : -wheelAngle;
+
             r_pin.setTransform(poseStack)
+                    .rotateYDegrees(forwards ? 0 : 180)
                     .translate(0, 1, 0)
-                    .rotateXDegrees((wheelAngle))
+                    .rotateXDegrees(pinAngle)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-(wheelAngle))
+                    .rotateXDegrees(-pinAngle)
                     .setChanged();
 
             l_pin.setTransform(poseStack)
+                    .rotateYDegrees(forwards ? 0 : 180)
                     .translate(0, 1, 0)
-                    .rotateXDegrees((wheelAngle + 90))
+                    .rotateXDegrees(pinAngle + 90)
                     .translate(0, .25f, 0)
-                    .rotateXDegrees(-(wheelAngle + 90))
+                    .rotateXDegrees(-(pinAngle + 90))
                     .setChanged();
 
             r_slider.setTransform(poseStack)
-                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle)))
+                    .rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle)))
                     .setChanged();
 
             l_slider.setTransform(poseStack)
-                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(wheelAngle+90)))
+                    .rotateYDegrees(forwards ? 0 : 180)
+                    .translate(0, 0, .25f * Math.sin(AngleHelper.rad(pinAngle + 90)))
                     .setChanged();
 
             belt.offset(0, BELT_RADIUS_IN_UV_SPACE * Mth.DEG_TO_RAD * (forwards ? wheelAngle : -wheelAngle))
