@@ -40,6 +40,10 @@ public final class BogieDirection {
         return turned;
     }
 
+    public static CompoundTag facing(CompoundTag bogeyData, Direction front) {
+        return isForwards(bogeyData) == isDirectionPositive(front) ? bogeyData : turned(bogeyData);
+    }
+
     public static CompoundTag convertBetweenBlockAndTrain(CarriageBogey bogey, CompoundTag bogeyData) {
         if (!(((CarriageBogeyAccessor) bogey).create_bb$getType() instanceof BBBogieBlock))
             return bogeyData;

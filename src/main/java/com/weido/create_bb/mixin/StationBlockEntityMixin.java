@@ -27,7 +27,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-import com.weido.create_bb.blocks.BBBogieBlockEntity;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
 import com.weido.create_bb.data.rotation.BogieDirection;
 
@@ -75,9 +74,8 @@ public abstract class StationBlockEntityMixin extends SmartBlockEntity {
             }
         }
 
-        if (level != null && level.getBlockEntity(targetPos) instanceof BBBogieBlockEntity bogie
-                && !BogieDirection.isDirectionPositive(getAssemblyDirection().getOpposite())) {
-            bogie.setBogeyData(BogieDirection.turned(bogie.getBogeyData()));
+        if (level != null && level.getBlockEntity(targetPos) instanceof AbstractBogeyBlockEntity bogey) {
+            bogey.setBogeyData(BogieDirection.facing(bogey.getBogeyData(), getAssemblyDirection().getOpposite()));
         }
     }
 
