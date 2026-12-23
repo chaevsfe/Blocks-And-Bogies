@@ -2,10 +2,12 @@ package com.weido.create_bb.data.rotation;
 
 import com.weido.create_bb.blocks.BBBogieBlock;
 import com.weido.create_bb.mixin.CarriageBogeyAccessor;
+import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.trains.entity.CarriageBogey;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.phys.Vec3;
 
 import static com.weido.create_bb.data.Constants.BOGIE_ASSEMBLY_DIRECTION_KEY;
@@ -45,5 +47,14 @@ public final class BogieDirection {
         Vec3 trailing = bogey.trailing().getPosition(bogey.carriage.train.graph);
         Direction front = Direction.getNearest(leading.x - trailing.x, 0, leading.z - trailing.z);
         return isDirectionPositive(front) ? bogeyData : turned(bogeyData);
+    }
+
+    public static boolean isTurnedBy(StructureTransform transform, Direction.Axis placedAxis) {
+        Rotation rotation = transform.rotationAxis == Direction.Axis.Y ? transform.rotation : Rotation.NONE;
+        Direction.Axis sourceAxis = rotation.rotate(Direction.get(Direction.AxisDirection.NEGATIVE, placedAxis)).getAxis();
+        Direction nose = Direction.get(Direction.AxisDirection.NEGATIVE, sourceAxis);
+        if (transform.mirror != null)
+            nose = transform.mirror.mirror(nose);
+        return !isDirectionPositive(rotation.rotate(nose));
     }
 }
