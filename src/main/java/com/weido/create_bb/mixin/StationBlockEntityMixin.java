@@ -12,16 +12,19 @@ import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.zurrtum.create.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.loader.api.FabricLoader;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import com.weido.create_bb.blocks.BBBogieBlockEntity;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
 import com.weido.create_bb.data.rotation.BogieDirection;
 
@@ -29,6 +32,8 @@ import java.util.UUID;
 
 @Mixin(StationBlockEntity.class)
 public abstract class StationBlockEntityMixin extends SmartBlockEntity {
+    @Shadow
+    public abstract Direction getAssemblyDirection();
 
     private StationBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -61,6 +66,11 @@ public abstract class StationBlockEntityMixin extends SmartBlockEntity {
             if (level != null && level.getBlockEntity(targetPos) instanceof AbstractBogeyBlockEntity bogeyBE) {
                 bogeyBE.setBogeyStyle(style);
             }
+        }
+
+        if (level != null && level.getBlockEntity(targetPos) instanceof BBBogieBlockEntity bogie
+                && !BogieDirection.isDirectionPositive(getAssemblyDirection().getOpposite())) {
+            bogie.setBogeyData(BogieDirection.turned(bogie.getBogeyData()));
         }
     }
 
