@@ -3,6 +3,9 @@ package com.weido.create_bb.mixin;
 import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlockEntity;
 import com.zurrtum.create.content.trains.bogey.BogeySize;
 import com.zurrtum.create.content.trains.bogey.BogeyStyle;
+import com.zurrtum.create.content.trains.entity.Carriage;
+import com.zurrtum.create.content.trains.entity.CarriageBogey;
+import com.zurrtum.create.content.trains.entity.Train;
 import com.zurrtum.create.content.trains.station.StationBlockEntity;
 import com.zurrtum.create.content.trains.track.ITrackBlock;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
@@ -17,8 +20,12 @@ import net.fabricmc.loader.api.FabricLoader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.weido.create_bb.data.menu.Entry.StyleMenuHandler;
+import com.weido.create_bb.data.rotation.BogieDirection;
+
+import java.util.UUID;
 
 @Mixin(StationBlockEntity.class)
 public abstract class StationBlockEntityMixin extends SmartBlockEntity {
@@ -53,6 +60,21 @@ public abstract class StationBlockEntityMixin extends SmartBlockEntity {
 
             if (level != null && level.getBlockEntity(targetPos) instanceof AbstractBogeyBlockEntity bogeyBE) {
                 bogeyBE.setBogeyStyle(style);
+            }
+        }
+    }
+
+    @Inject(
+            method = "assemble",
+            at = @At(value = "INVOKE",
+                    target = "Lcom/zurrtum/create/content/trains/GlobalRailwayManager;addTrain(Lcom/zurrtum/create/content/trains/entity/Train;)V"
+            ))
+    private void create_bb$keepBogieDirection(UUID playerUUID, CallbackInfo ci, @Local(name = "train") Train train) {
+        for (Carriage carriage : train.carriages) {
+            for (CarriageBogey bogey : carriage.bogeys) {
+                if (bogey != null) {
+                    bogey.bogeyData = BogieDirection.convertBetweenBlockAndTrain(bogey, bogey.bogeyData);
+                }
             }
         }
     }
