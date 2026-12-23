@@ -12,6 +12,7 @@ import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
 import com.zurrtum.create.content.trains.bogey.BogeySize;
 import com.zurrtum.create.content.trains.bogey.BogeyStyle;
 import com.zurrtum.create.client.catnip.gui.render.EntityBlockRenderState;
+import com.zurrtum.create.client.catnip.gui.render.EntityBlockRenderer;
 import com.zurrtum.create.client.foundation.gui.AllIcons;
 import com.zurrtum.create.client.foundation.gui.widget.IconButton;
 import com.zurrtum.create.client.foundation.gui.widget.ScrollInput;
@@ -41,6 +42,7 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
     private static final float MIN_SCALE = 10.0f;
     private static final float MAX_SCALE = 96.0f;
     private static final int PREVIEW_TEXTURE_SIZE = 640;
+    private static final int PREVIEW_ID = "create_bb:bogie_preview".hashCode();
     private static final int TEXT_COLOR = 0xFFFFFFFF;
     private static final int TITLE_COLOR = 0xFF592424;
     private static boolean firstTime = true;
@@ -202,6 +204,7 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
         isDragging = false;
         isMoving = false;
         releaseCursor();
+        EntityBlockRenderer.clear(PREVIEW_ID);
         super.removed();
     }
 
@@ -500,12 +503,11 @@ public class BogieStyleSelectionScreen extends AbstractSimiScreen {
         int padding = Mth.ceil(PREVIEW_TEXTURE_SIZE - previewScale);
         int x = Mth.floor(centerX - PREVIEW_TEXTURE_SIZE / 2f);
         int y = Mth.floor(centerY - PREVIEW_TEXTURE_SIZE / 2f);
-        int previewId = 31 * style.id.hashCode() + renderSize.id().hashCode();
 
         ScreenRectangle frame = new ScreenRectangle(previewX, previewY, previewWidth, previewHeight).transformAxisAligned(graphics.pose());
 
         graphics.guiRenderState.addPicturesInPictureState(ClippedEntityBlockRenderState.of(EntityBlockRenderState.create(
-            previewId, graphics, minecraft.level, BlockPos.ZERO, previewBE, bogeyState,
+            PREVIEW_ID, graphics, minecraft.level, BlockPos.ZERO, previewBE, bogeyState,
             LightCoordsUtil.FULL_BRIGHT, x, y, modelScale, padding, -rotationX, rotationY + 180f, 0
         ), frame));
     }
