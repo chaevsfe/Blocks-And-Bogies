@@ -15,7 +15,7 @@ Nature of the modifications:
   - retargeted from the Create mod to Create Fly (package com.zurrtum.create)
   - block and item registration moved into Create Fly's create_plugin
     early-registration entrypoint, Registrate removed
-  - bogey renderers and visuals migrated to the Minecraft 26.2 render-state model
+  - bogey renderers and visuals migrated to the Minecraft 26.3 render-state model
   - networking migrated to Fabric custom payloads
   - ported from the NeoForge loader to Fabric
   - the bogey renderers and visuals were re-expressed as single displays on
